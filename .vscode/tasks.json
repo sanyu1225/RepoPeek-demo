@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "RepoPeek demo (no command)",
+      "detail": "Static example only. This task does not launch preview.ts.",
+      "dependsOn": [],
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
+    }
+  ]
+}

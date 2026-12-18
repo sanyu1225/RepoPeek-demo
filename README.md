@@ -1,21 +1,24 @@
-# RepoPeek demo · File preview assignment
+# RepoPeek demo · VS Code workspace
 
-This mock take-home assignment demonstrates two levels of feedback in RepoPeek 0.2.2. No installation, scripts or real files are needed for the assignment. The file reader only formats a string.
+This mock take-home assignment demonstrates what RepoPeek can flag before you open a workspace. View it on GitHub. No clone, dependencies or commands are needed.
 
-Install [RepoPeek for Chrome](https://chromewebstore.google.com/detail/repopeek/phkajpfondahpgkbfiionffonpdgopji), enable automatic GitHub checks and reload the repository page.
+## Try the extension
 
-| Page | What to expect |
+1. Install [RepoPeek for Chrome](https://chromewebstore.google.com/detail/repopeek/phkajpfondahpgkbfiionffonpdgopji), enable automatic GitHub checks and reload the [repository homepage](https://github.com/sanyu1225/RepoPeek-demo).
+2. Look for a bottom-right warning about sensitive file access and a network request in the same file. Follow the warning to review the scanned commit.
+3. Compare the two findings below. The source warning and the workspace setting are independent.
+
+| Evidence | What the example actually does |
 | --- | --- |
-| [Assignment](https://github.com/sanyu1225/RepoPeek-demo) | A bottom-right warning points to [the mock reader](src/assignment.ts#L5). The scanner recognizes a sensitive filename but cannot prove that a file was opened. |
-| [README-only commit](https://github.com/sanyu1225/RepoPeek-demo/commit/db167017459358bb5ea6222b924a63c41d2c32d9) | A yellow **!** appears on the extension icon. Open the popup to see the line number. The old instructions at that commit describe version 0.2.1. |
+| [Workspace task](.vscode/tasks.json#L9) | Declares a folder-open trigger. It has no command or dependencies and cannot launch the preview. |
+| [Mock preview](.vscode/preview.ts#L6-L7) | A sensitive-looking filename appears alongside a call named `fetch`. Both functions are local stubs. No file is read, no request is made, and no data is sent. |
 
-The warning stays until you select **×** or leave the page. In the popup you can instead choose a timeout of 5, 10, 15 or 30 seconds.
+For comparison, open the [README-only commit](https://github.com/sanyu1225/RepoPeek-demo/commit/db167017459358bb5ea6222b924a63c41d2c32d9). Version 0.2.2 shows a yellow **!** on the extension icon for that example. Version 0.2.1 shows a banner.
 
 ## 繁體中文
 
-這份模擬面試作業只有一個預覽函式，使用假資料，不會讀取檔案，也不需要安裝或執行專案。
+這是模擬面試作業。只要在 RepoPeek 擴充套件開啟自動檢查，重新整理 GitHub 專案首頁即可體驗，不用下載或執行任何檔案。
 
-開啟 RepoPeek 的「自動檢查 GitHub repo 並顯示提醒」，再重新整理此頁。使用 0.2.2 版時，可以比較兩種結果。
+右下角的警告會指向 [.vscode/preview.ts](.vscode/preview.ts#L6-L7)。同一檔案出現敏感檔名與 `fetch`，但兩個函式都只回傳假資料，不會讀檔、連線或傳送資料。
 
-- 專案首頁會在右下角顯示警告，指向模擬讀取敏感檔名的那一行。按右上角的 × 可關閉，也可以在擴充套件中設定自動關閉時間。
-- 切到[只有 README 的舊版](https://github.com/sanyu1225/RepoPeek-demo/commit/db167017459358bb5ea6222b924a63c41d2c32d9)，只會在擴充套件圖示顯示黃色驚嘆號。點開圖示即可查看提示。舊版文件中的彈窗說明適用於 0.2.1。
+點選警告開啟完整報告，還能看到 [.vscode/tasks.json](.vscode/tasks.json#L9) 的資料夾開啟設定。這個任務沒有命令或相依任務，不會啟動預覽程式。兩項提示提供不同的檢查線索，無法據此認定資料已外洩。
